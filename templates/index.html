@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iris Flower Prediction</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <!-- Linking your CSS file -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <!-- Navbar Section -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo"><i class="fa-solid fa-seedling"></i> IrisPredict</a>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About Project</a></li>
+                <li><a href="#predict" class="nav-link btn-nav">Start Prediction</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1>Iris Flower <span class="highlight">Prediction</span></h1>
+            <p>A Machine Learning powered web application that predicts the exact species of an Iris flower based on its sepal and petal measurements with high precision.</p>
+            <a href="#predict" class="btn-primary">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="hero-image">
+            <!-- Aapki local computer wali iris.jpg image -->
+            <img src="/static/iris.jpg" alt="Iris Flower" class="flower-img">
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="section-header">
+            <h2>About the Project</h2>
+            <p>The Iris dataset is one of the most famous datasets in Machine Learning. This project classifies flowers into three distinct sub-species.</p>
+        </div>
+        
+        <div class="cards-container">
+            <div class="card setosa">
+                <div class="card-icon"><i class="fa-solid fa-spa"></i></div>
+                <h3>Setosa</h3>
+                <p>Characterized by small petals and unique, distinct structural characteristics.</p>
+            </div>
+            <div class="card versicolor">
+                <div class="card-icon"><i class="fa-solid fa-fan"></i></div>
+                <h3>Versicolor</h3>
+                <p>Features medium-sized petals and beautifully balanced physical traits.</p>
+            </div>
+            <div class="card virginica">
+                <div class="card-icon"><i class="fa-solid fa-leaf"></i></div>
+                <h3>Virginica</h3>
+                <p>Known for larger petals and robust growth patterns in natural habitats.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prediction Section -->
+    <section id="predict" class="predict-section" style="max-width: 800px; margin: 4rem auto; padding: 2rem; background: white; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);">
+        <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
+            <h2>Make a Prediction</h2>
+            <p>Enter the measurements below to find out the species of the flower.</p>
+        </div>
+
+        <!-- Yahan humne form ka standard action hata kar id="predictionForm" laga di hai taake JS isko handle kare -->
+        <form id="predictionForm" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="form-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label style="font-weight: 500;">Sepal Length (cm)</label>
+                <input type="number" step="0.1" name="sepal_length" required style="padding: 0.8rem; border: 1px solid #e5e7eb; border-radius: 8px;">
+            </div>
+            <div class="form-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label style="font-weight: 500;">Sepal Width (cm)</label>
+                <input type="number" step="0.1" name="sepal_width" required style="padding: 0.8rem; border: 1px solid #e5e7eb; border-radius: 8px;">
+            </div>
+            <div class="form-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label style="font-weight: 500;">Petal Length (cm)</label>
+                <input type="number" step="0.1" name="petal_length" required style="padding: 0.8rem; border: 1px solid #e5e7eb; border-radius: 8px;">
+            </div>
+            <div class="form-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label style="font-weight: 500;">Petal Width (cm)</label>
+                <input type="number" step="0.1" name="petal_width" required style="padding: 0.8rem; border: 1px solid #e5e7eb; border-radius: 8px;">
+            </div>
+            <button type="submit" style="grid-column: span 2; background: #4f46e5; color: white; padding: 1rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.3s;">Predict Species</button>
+        </form>
+
+        <!-- Prediction Result Container (Yeh shuru me hidden rahega jab tak prediction na ho jaye) -->
+        <div id="resultBox" class="result-box" style="display: none; margin-top: 2rem; padding: 1.5rem; background: #ecfdf5; border-left: 5px solid #10b981; border-radius: 8px; text-align: center;">
+            <h3 style="color: #065f46; margin-bottom: 0.5rem;">Prediction Result</h3>
+            <p style="font-size: 1.2rem; font-weight: 600; color: #047857; margin-bottom: 0.2rem;">Species: <span id="speciesText">-</span></p>
+            <p style="font-size: 0.9rem; color: #065f46;">Confidence: <span id="confidenceText">-</span></p>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <p>&copy; 2026 IrisPredict Machine Learning Web App. All rights reserved.</p>
+    </footer>
+
+    <!-- Yahan aapki external JavaScript file link ho gayi hai -->
+    <script src="/static/script.js"></script>
+</body>
+</html>

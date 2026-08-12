@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "iris_fastapi_probject",
+			"path": ".."
+		},
+		{
+			"name": "irisproject",
+			"path": "../../irisproject"
+		}
+	],
+	"settings": {}
+}
